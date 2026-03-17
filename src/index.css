@@ -1,0 +1,1103 @@
+@import url("https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700&family=Nunito:wght@400;600;700&display=swap");
+
+:root {
+  --color-white-fs: #f7f4f1;
+  --color-paper: #ffffff;
+  --color-yellow: #e4ca4b;
+  --color-pink: #fec6c1;
+  --color-primary-1: #57b8ab;
+  --color-primary-2: #d0f0eb;
+  --color-primary-3: #bfe8e1;
+  --color-primary-4: #d8f2ed;
+  --color-secondary-1: #e076a9;
+  --color-secondary-2: #f4bbd3;
+  --color-secondary-3: #eda0be;
+
+  --radius-xl: 22px;
+  --radius-lg: 18px;
+  --radius-md: 14px;
+
+  --shadow-soft: 0 10px 30px rgba(87, 184, 171, 0.18);
+  --shadow-pink: 0 12px 32px rgba(224, 118, 169, 0.18);
+
+  --t: 180ms ease;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:
+    "Nunito",
+    system-ui,
+    -apple-system,
+    Segoe UI,
+    Roboto,
+    Arial,
+    sans-serif;
+  background: linear-gradient(
+    180deg,
+    var(--color-white-fs),
+    var(--color-primary-4)
+  );
+  color: #1b1b1b;
+}
+
+a {
+  color: inherit;
+}
+
+.page {
+  min-height: 100vh;
+}
+
+/* NAV */
+.topNav {
+  background: linear-gradient(
+    90deg,
+    var(--color-paper),
+    var(--color-primary-4)
+  );
+  border-bottom: 1px solid rgba(87, 184, 171, 0.18);
+  backdrop-filter: blur(10px);
+}
+
+.brandMark {
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-2),
+    var(--color-pink)
+  );
+  box-shadow: var(--shadow-soft);
+}
+
+.brandName {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.navLink {
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 12px;
+  transition:
+    transform var(--t),
+    background var(--t);
+}
+
+.navLink:hover {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-primary-2)
+  );
+  transform: translateY(-1px);
+}
+
+/* Buttons */
+.btnCute {
+  border: 0;
+  border-radius: 16px !important;
+  padding: 10px 16px;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-1),
+    var(--color-secondary-2)
+  );
+  color: #1b1b1b;
+  box-shadow: var(--shadow-pink);
+  transition:
+    transform var(--t),
+    filter var(--t),
+    box-shadow var(--t);
+}
+
+.btnCute:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.03);
+  box-shadow: 0 14px 34px rgba(224, 118, 169, 0.22);
+}
+
+.btnCute:active {
+  transform: translateY(0px) scale(0.99);
+}
+
+.btnCuteOutline {
+  border-radius: 16px !important;
+  padding: 10px 16px;
+  font-weight: 800;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-white-fs)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.35);
+  transition:
+    transform var(--t),
+    background var(--t),
+    border-color var(--t);
+}
+
+.btnCuteOutline:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-paper)
+  );
+  border-color: rgba(224, 118, 169, 0.35);
+}
+
+/* HERO */
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.heroBg {
+  position: absolute;
+  inset: 0;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(247, 244, 241, 0.3) 0%,
+      rgba(216, 242, 237, 0.4) 45%,
+      rgba(247, 244, 241, 0.3) 100%
+    ),
+    radial-gradient(900px 600px at 15% 15%, var(--color-primary-2), transparent 55%),
+    radial-gradient(700px 500px at 85% 25%, var(--color-secondary-2), transparent 55%),
+    radial-gradient(800px 520px at 70% 90%, var(--color-pink), transparent 55%),
+    /* DESKTOP BG */
+    url("./assets/heroBg.jpeg");
+
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: cover, auto, auto, auto, cover;
+  background-position: center, 15% 15%, 85% 25%, 70% 90%, center;
+
+  /* fixed SOLO en desktop */
+  background-attachment: scroll, scroll, scroll, scroll, fixed;
+
+  pointer-events: none;
+}
+
+@media (max-width: 991.98px) {
+  .heroBg {
+    /* Cambiar SOLO la imagen (mobile vertical) */
+    background:
+      linear-gradient(
+        180deg,
+        rgba(247, 244, 241, 0.5) 0%,
+        rgba(216, 242, 237, 0.10) 45%,
+        rgba(247, 244, 241, 0.10) 100%
+      ),
+      radial-gradient(900px 600px at 10% 10%, var(--color-primary-2), transparent 15%),
+      radial-gradient(700px 500px at 10% 10%, var(--color-secondary-2), transparent 15%),
+      radial-gradient(800px 520px at 10% 10%, var(--color-pink), transparent 15%),
+      /* MOBILE BG */
+      url("./assets/hero-vertical.png");
+
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat, no-repeat;
+
+    /* aquí sí conviene "cover" y ajustar el enfoque */
+    background-size: cover, auto, auto, auto, cover;
+
+    /* enfoque para que se vea la cara del cachorro (ajustable) */
+    background-position: center, 15% 15%, 85% 25%, 70% 90%, center top;
+
+    /* evitar bugs móviles */
+    background-attachment: scroll, scroll, scroll, scroll, scroll;
+  }
+}
+
+.displayTitle {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(2.2rem, 4vw, 3.4rem);
+  line-height: 1.05;
+  margin: 0;
+}
+
+.accent {
+  background: linear-gradient(
+    90deg,
+    var(--color-primary-1),
+    var(--color-secondary-1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.leadText {
+  font-size: 1.06rem;
+  max-width: 55ch;
+}
+
+.heroBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.miniBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.92rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-paper)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.22);
+  transition: transform var(--t);
+}
+
+.miniBadge:hover {
+  transform: translateY(-2px);
+}
+
+.heroCard {
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-primary-4)
+  );
+  border: 1px solid rgba(224, 118, 169, 0.2);
+  box-shadow: var(--shadow-soft);
+  overflow: hidden;
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+}
+
+.heroCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(87, 184, 171, 0.22);
+}
+
+.heroCardInner {
+  padding: 22px;
+}
+
+.heroIllustration {
+  position: relative;
+  height: 250px;
+  border-radius: 18px;
+  overflow: hidden;
+
+  /* Imagen + overlays suaves (solo colores permitidos) */
+  background:
+    /* overlay para legibilidad */
+    linear-gradient(
+      180deg,
+      rgba(247, 244, 241, 0.25) 0%,
+      rgba(216, 242, 237, 0.1) 45%,
+      rgba(247, 244, 241, 0.25) 100%
+    ),
+    /* blobs tiernos */
+      radial-gradient(
+        140px 90px at 120% 35%,
+        var(--color-primary-2),
+        transparent 100%
+      ),
+      radial-gradient(
+        160px 110px at -35% 35%,
+        var(--color-secondary-2),
+        transparent 100%
+      ),
+    /* imagen */ url("./assets/hero-general.jpeg");
+
+  background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+  background-size: cover, auto, auto, cover;
+  background-position:
+    center,
+    25% 30%,
+    75% 35%,
+    center;
+
+  border: 1px dashed rgba(87, 184, 171, 0.35);
+}
+@media (max-width: 991.98px) {
+  .heroIllustration {
+    height: 145px;
+
+    /* Usar imagen vertical en móvil */
+    background:
+      linear-gradient(
+        180deg,
+        rgba(247, 244, 241, 0.10) 100%,
+        rgba(216, 242, 237, 0.10) 100%,
+        rgba(247, 244, 241, 0.10) 100%
+      ),
+      radial-gradient(
+        140px 90px at 120% 35%,
+        var(--color-primary-2),
+        transparent 100%
+      ),
+      radial-gradient(
+        160px 110px at -35% 35%,
+        var(--color-secondary-2),
+        transparent 100%
+      ),
+      url("./assets/hero-general.jpeg");
+
+    background-repeat: no-repeat, no-repeat, no-repeat, no-repeat;
+    background-size: cover, auto, auto, cover;
+
+    /* Ajuste de encuadre para formato vertical */
+    background-position:
+      center,
+      25% 30%,
+      75% 35%,
+      center 18%;
+  }
+}
+
+.bubble {
+  position: absolute;
+  width: 56px;
+  height: 56px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  font-size: 1.5rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-primary-3)
+  );
+  box-shadow: var(--shadow-soft);
+  animation: floaty 5.8s ease-in-out infinite;
+}
+
+.b1 {
+  left: 18px;
+  top: 18px;
+}
+.b2 {
+  right: 18px;
+  top: 28px;
+  animation-delay: 0.4s;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-secondary-3)
+  );
+}
+.b3 {
+  left: 38%;
+  top: 46%;
+  animation-delay: 0.8s;
+  background: linear-gradient(135deg, var(--color-paper), var(--color-pink));
+}
+.b4 {
+  right: 22px;
+  bottom: 18px;
+  animation-delay: 1.2s;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-primary-2)
+  );
+}
+
+@keyframes floaty {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+/* Sections */
+.section {
+  position: relative;
+}
+
+.section.alt {
+  background: linear-gradient(
+    180deg,
+    var(--color-paper),
+    var(--color-white-fs)
+  );
+}
+
+.sectionTitle {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: clamp(1.6rem, 2.6vw, 2.2rem);
+  margin: 0;
+}
+
+.muted {
+  opacity: 0.78;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-2),
+    var(--color-primary-4)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.2);
+  font-weight: 800;
+}
+
+/* Cards */
+.softCard {
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-white-fs)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.18);
+  box-shadow: 0 10px 30px rgba(87, 184, 171, 0.12);
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+}
+
+.softCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(87, 184, 171, 0.18);
+}
+
+.cardTitle {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.2rem;
+}
+
+.cuteList {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.cuteList li {
+  margin: 8px 0;
+}
+
+.blogCard {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(135deg, var(--color-paper), var(--color-white-fs));
+  border: 1px solid rgba(87, 184, 171, 0.18);
+  box-shadow: 0 10px 30px rgba(87, 184, 171, 0.12);
+  transition: transform var(--t), box-shadow var(--t);
+  display: flex;
+  flex-direction: column;
+}
+
+.blogCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 40px rgba(87, 184, 171, 0.18);
+}
+
+.blogMedia {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  background: linear-gradient(135deg, var(--color-primary-4), var(--color-primary-2));
+}
+
+.blogImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform var(--t), filter var(--t);
+  filter: saturate(1.03);
+}
+
+.blogCard:hover .blogImg {
+  transform: scale(1.03);
+  filter: saturate(1.06);
+}
+
+.blogChip {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 7px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  background: linear-gradient(135deg, var(--color-primary-2), var(--color-primary-4));
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.blogBody {
+  padding: 16px;
+}
+
+/* About grid */
+.gridCards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+@media (max-width: 576px) {
+  .gridCards {
+    grid-template-columns: 1fr;
+  }
+}
+
+.infoCard {
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-paper)
+  );
+  border: 1px solid rgba(224, 118, 169, 0.18);
+  box-shadow: var(--shadow-pink);
+  transition:
+    transform var(--t),
+    filter var(--t);
+}
+
+.infoCard:hover {
+  transform: translateY(-3px);
+  filter: brightness(1.02);
+}
+
+.infoIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  margin-bottom: 10px;
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-2),
+    var(--color-pink)
+  );
+}
+
+/* disponibles */
+
+.petCard {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-white-fs)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.18);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+  display: flex;
+  flex-direction: column;
+}
+
+.petCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(87, 184, 171, 0.2);
+}
+
+.petMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-primary-2)
+  );
+}
+
+.petImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform var(--t),
+    filter var(--t);
+  filter: saturate(1.02);
+}
+
+.petCard:hover .petImg {
+  transform: scale(1.03);
+  filter: saturate(1.05);
+}
+
+.statusPill {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.statusPill.disponible {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-2),
+    var(--color-primary-4)
+  );
+}
+
+.statusPill.apartado {
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-2),
+    var(--color-pink)
+  );
+}
+
+.petBody {
+  padding: 16px 16px 0 16px;
+  flex: 1;
+}
+
+.petName {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary-1),
+    var(--color-primary-1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.petTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.tagPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-primary-4)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.18);
+  font-weight: 800;
+  font-size: 0.88rem;
+}
+
+.petDesc {
+  opacity: 0.88;
+}
+
+.petFooter {
+  padding: 14px 16px 16px 16px;
+}
+
+/* ya tiene familia */
+/* ====== AGREGAR: estilos del carrusel de vendidos ====== */
+
+.soldScroller {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(240px, 1fr);
+  gap: 14px;
+
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding: 10px;
+  padding: 8px 4px 12px 4px;
+
+  border-radius: var(--radius-xl);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-white-fs)
+  );
+  border: 1px dashed rgba(87, 184, 171, 0.28);
+}
+
+/* scrollbar suave (Chromium) */
+.soldScroller::-webkit-scrollbar {
+  height: 10px;
+}
+.soldScroller::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-2),
+    var(--color-pink)
+  );
+  border: 2px solid rgba(255, 255, 255, 0.7);
+}
+.soldScroller::-webkit-scrollbar-track {
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-primary-4)
+  );
+  border-radius: 999px;
+}
+
+.soldItem {
+  scroll-snap-align: start;
+}
+
+.soldCard {
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-white-fs)
+  );
+  border: 1px solid rgba(224, 118, 169, 0.18);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+}
+
+.soldCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 18px 44px rgba(87, 184, 171, 0.18);
+}
+
+.soldMedia {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-primary-2)
+  );
+}
+
+.soldImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition:
+    transform var(--t),
+    filter var(--t);
+  filter: saturate(1.03);
+}
+
+.soldCard:hover .soldImg {
+  transform: scale(1.03);
+  filter: saturate(1.06);
+}
+
+.soldBadge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 8px 12px;
+  border-radius: 999px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  background: linear-gradient(
+    135deg,
+    var(--color-secondary-2),
+    var(--color-pink)
+  );
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(10px);
+}
+
+.soldBody {
+  padding: 14px 14px 16px 14px;
+}
+
+.soldName {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.1rem;
+  margin: 0;
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary-1),
+    var(--color-primary-1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.soldTags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.hintArrows {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.35rem;
+  background: linear-gradient(
+    90deg,
+    var(--color-secondary-1),
+    var(--color-primary-1)
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Responsive: cards un poco más grandes en desktop */
+@media (min-width: 992px) {
+  .soldScroller {
+    grid-auto-columns: minmax(260px, 280px);
+  }
+}
+
+/* Botón disabled coherente con el estilo (sin colores externos) */
+.petFooter .btn:disabled {
+  opacity: 0.75;
+  cursor: not-allowed;
+  transform: none;
+  filter: none;
+}
+
+/* Steps */
+.stepCard {
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-2),
+    var(--color-paper)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.18);
+  box-shadow: var(--shadow-soft);
+  transition:
+    transform var(--t),
+    box-shadow var(--t);
+}
+
+.stepCard:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 42px rgba(87, 184, 171, 0.2);
+}
+
+.stepIcon {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-paper), var(--color-yellow));
+  border: 1px solid rgba(224, 118, 169, 0.18);
+}
+
+.stepTitle {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  font-size: 1.05rem;
+}
+
+.stepText a.textLink {
+  font-weight: 800;
+  text-decoration: none;
+  padding-bottom: 1px;
+  border-bottom: 2px solid rgba(224, 118, 169, 0.35);
+  transition:
+    border-color var(--t),
+    background var(--t);
+}
+
+.stepText a.textLink:hover {
+  border-bottom-color: rgba(87, 184, 171, 0.55);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-paper)
+  );
+}
+
+/* Placeholder */
+.placeholderArea {
+  border-radius: var(--radius-xl);
+  border: 1px dashed rgba(87, 184, 171, 0.35);
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-4),
+    var(--color-white-fs)
+  );
+  padding: 24px;
+}
+
+.placeholderInner {
+  border-radius: 18px;
+  padding: 22px;
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-primary-2)
+  );
+  border: 1px solid rgba(224, 118, 169, 0.18);
+  box-shadow: var(--shadow-soft);
+  text-align: center;
+}
+
+.placeholderEmoji {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 10px auto;
+  border-radius: 20px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, var(--color-paper), var(--color-pink));
+}
+
+/* Testimonials */
+.avatar {
+  width: 44px;
+  height: 44px;
+  border-radius: 16px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-3),
+    var(--color-paper)
+  );
+  border: 1px solid rgba(87, 184, 171, 0.2);
+}
+
+.avatar-img {
+  overflow: hidden;
+}
+
+.avatar-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Footer */
+.footer {
+  background: linear-gradient(
+    180deg,
+    var(--color-primary-4),
+    var(--color-primary-2)
+  );
+  border-top: 1px solid rgba(87, 184, 171, 0.18);
+}
+
+.footerTitle {
+  font-family: "Baloo 2", system-ui, sans-serif;
+  font-weight: 800;
+  margin-bottom: 10px;
+}
+
+.footerLinks {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.footerLinks li {
+  margin: 8px 0;
+}
+
+.footerLinks a {
+  text-decoration: none;
+  padding: 6px 8px;
+  border-radius: 12px;
+  display: inline-flex;
+  transition:
+    transform var(--t),
+    background var(--t);
+}
+
+.footerLinks a:hover {
+  transform: translateY(-2px);
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-white-fs)
+  );
+}
+
+.linkBadge {
+  text-decoration: none;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(87, 184, 171, 0.25);
+}
+
+.footerCta {
+  background: linear-gradient(
+    135deg,
+    var(--color-paper),
+    var(--color-secondary-2)
+  );
+}
+
+/* ====== WHATSAPP-ICON ======= */
+.whatsapp-icon{
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 60px;
+    height: 60px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 24px;
+    text-decoration: none;
+    z-index: 1000;
+		background-color: green;
+		color: white;
+		border-radius: 50%;
+		box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+		transition: transform 0.3s ease;
+}
+.whatsapp-icon:hover {
+		transform: scale(1.1);
+}
+/* ====== WHATSAPP-ICON ======= */
