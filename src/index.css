@@ -1070,6 +1070,19 @@ a {
   background: rgba(87, 184, 171, 0.25);
 }
 
+.footerCreditLink {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  transition: opacity var(--t);
+}
+
+.footerCreditLink:hover {
+  opacity: 0.72;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .footerCta {
   background: linear-gradient(
     135deg,

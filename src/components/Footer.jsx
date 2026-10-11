@@ -103,6 +103,17 @@ export default function Footer({ WA_LINK }) {
         <div className="divider my-4" />
         <div className="d-flex flex-column flex-md-row justify-content-between gap-2 small muted">
           <span>© {new Date().getFullYear()} Cachorros Petchochos</span>
+          <span>
+            Desarrollado por{" "}
+            <a
+              className="footerCreditLink"
+              href="https://www.guimiumtech.com/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Guimium Tech
+            </a>
+          </span>
         </div>
       </div>
     </footer>
